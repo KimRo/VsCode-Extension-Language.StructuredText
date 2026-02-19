@@ -1,0 +1,138 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "Structured Text",
+	"patterns": [
+		{ "include": "#comments" },
+		{ "include": "#strings" },
+		{ "include": "#constants" },
+		{ "include": "#data-types" },
+		{ "include": "#keywords-control" },
+		{ "include": "#keywords-declaration" },
+		{ "include": "#keywords-variable" },
+		{ "include": "#keywords-oop" },
+		{ "include": "#keywords-operator" }
+	],
+	"repository": {
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.double-slash.structuredtext",
+					"match": "//.*$"
+				},
+				{
+					"name": "comment.block.structuredtext",
+					"begin": "/\\*",
+					"end": "\\*/"
+				},
+				{
+					"name": "comment.block.structuredtext",
+					"begin": "\\(\\*",
+					"end": "\\*\\)"
+				}
+			]
+		},
+		"strings": {
+			"patterns": [
+				{
+					"comment": "Single-quoted STRING literals (standard ST). Escape char is $.",
+					"name": "string.quoted.single.structuredtext",
+					"begin": "'",
+					"end": "'",
+					"patterns": [
+						{
+							"name": "constant.character.escape.structuredtext",
+							"match": "\\$."
+						}
+					]
+				},
+				{
+					"comment": "Double-quoted WSTRING literals. Escape char is $.",
+					"name": "string.quoted.double.structuredtext",
+					"begin": "\"",
+					"end": "\"",
+					"patterns": [
+						{
+							"name": "constant.character.escape.structuredtext",
+							"match": "\\$."
+						}
+					]
+				}
+			]
+		},
+		"constants": {
+			"patterns": [
+				{
+					"name": "constant.language.boolean.structuredtext",
+					"match": "(?i:\\b(TRUE|FALSE)\\b)"
+				},
+				{
+					"name": "constant.language.null.structuredtext",
+					"match": "(?i:\\b(NULL)\\b)"
+				}
+			]
+		},
+		"data-types": {
+			"patterns": [
+				{
+					"comment": "Elementary data types",
+					"name": "storage.type.structuredtext",
+					"match": "(?i:\\b(BOOL|BYTE|WORD|DWORD|LWORD|SINT|INT|DINT|LINT|USINT|UINT|UDINT|ULINT|REAL|LREAL|TIME|LTIME|DATE|LDATE|DATE_AND_TIME|LDT|DT|TIME_OF_DAY|LTOD|TOD|STRING|WSTRING|CHAR|WCHAR|ANY|ANY_BIT|ANY_DATE|ANY_INT|ANY_NUM|ANY_REAL|ANY_STRING|ANY_ELEMENTARY|ANY_DERIVED|ANY_MAGNITUDE)\\b)"
+				},
+				{
+					"comment": "Derived/constructed type keywords",
+					"name": "storage.modifier.structuredtext",
+					"match": "(?i:\\b(ARRAY|POINTER|REFERENCE|REF_TO)\\b)"
+				}
+			]
+		},
+		"keywords-control": {
+			"patterns": [
+				{
+					"name": "keyword.control.structuredtext",
+					"match": "(?i:\\b(IF|THEN|ELSIF|ELSE|END_IF|CASE|OF|END_CASE|FOR|TO|BY|DO|END_FOR|WHILE|END_WHILE|REPEAT|UNTIL|END_REPEAT|RETURN|EXIT|CONTINUE|GOTO)\\b)"
+				}
+			]
+		},
+		"keywords-declaration": {
+			"patterns": [
+				{
+					"comment": "POU, type, and configuration declaration boundaries",
+					"name": "keyword.declaration.structuredtext",
+					"match": "(?i:\\b(PROGRAM|END_PROGRAM|FUNCTION|END_FUNCTION|FUNCTION_BLOCK|END_FUNCTION_BLOCK|CLASS|END_CLASS|INTERFACE|END_INTERFACE|METHOD|END_METHOD|NAMESPACE|END_NAMESPACE|TYPE|END_TYPE|STRUCT|END_STRUCT|UNION|END_UNION|ENUM|END_ENUM|CONFIGURATION|END_CONFIGURATION|RESOURCE|END_RESOURCE|TASK|ACTION|END_ACTION|STEP|END_STEP|INITIAL_STEP|END_INITIAL_STEP|TRANSITION|END_TRANSITION|USING|FROM|WITH|ON|SINGLE|INTERVAL|PRIORITY|READ_WRITE|READ_ONLY)\\b)"
+				}
+			]
+		},
+		"keywords-variable": {
+			"patterns": [
+				{
+					"comment": "Variable block and attribute keywords",
+					"name": "keyword.other.variable.structuredtext",
+					"match": "(?i:\\b(VAR|VAR_INPUT|VAR_OUTPUT|VAR_IN_OUT|VAR_EXTERNAL|VAR_GLOBAL|VAR_ACCESS|VAR_TEMP|VAR_STAT|END_VAR|CONSTANT|RETAIN|NON_RETAIN|PERSISTENT|AT)\\b)"
+				}
+			]
+		},
+		"keywords-oop": {
+			"patterns": [
+				{
+					"comment": "OOP access modifiers and inheritance keywords (IEC 61131-3 3rd ed.)",
+					"name": "keyword.other.oop.structuredtext",
+					"match": "(?i:\\b(PUBLIC|PRIVATE|PROTECTED|INTERNAL|ABSTRACT|FINAL|OVERRIDE|EXTENDS|IMPLEMENTS)\\b)"
+				},
+				{
+					"comment": "OOP self-reference keywords",
+					"name": "variable.language.structuredtext",
+					"match": "(?i:\\b(THIS|SUPER)\\b)"
+				}
+			]
+		},
+		"keywords-operator": {
+			"patterns": [
+				{
+					"name": "keyword.operator.word.structuredtext",
+					"match": "(?i:\\b(AND|OR|NOT|XOR|MOD)\\b)"
+				}
+			]
+		}
+	},
+	"scopeName": "source.st"
+}

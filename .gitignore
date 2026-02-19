@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Packaged extension
+*.vsix
+
+# VS Code Extension Development Host
+.vscode-test/
+out/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editor artifacts
+*.swp
+*~
+
+# Claude
+CLAUDE.md
+.claude/

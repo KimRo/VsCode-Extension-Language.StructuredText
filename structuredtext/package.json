@@ -1,0 +1,26 @@
+{
+  "name": "structuredtext",
+  "displayName": "StructuredText",
+  "description": "IEC61131-3 Structured Text",
+  "publisher": "local",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "structuredtext",
+      "aliases": ["Structured Text", "structuredtext"],
+      "extensions": [".st"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "structuredtext",
+      "scopeName": "source.st",
+      "path": "./syntaxes/structuredtext.tmLanguage.json"
+    }]
+  }
+}
